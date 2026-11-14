@@ -30,14 +30,16 @@ A modular option-based architecture (`lib.mkEnableOption`), allowing to toggle b
 ### Testing changes (without saving to bootloader)
 
 ```bash
-sudo nixos-rebuild test --flake .#nixos
+# Use appropriate Nix hostname (desktop or laptop)
+# Using desktop in this example
+sudo nixos-rebuild test --flake .#desktop
 
 ```
 
 ### Applying and saving to bootloader
 
 ```bash
-sudo nixos-rebuild switch --flake .#nixos
+sudo nixos-rebuild switch --flake .#desktop
 
 ```
 
@@ -45,7 +47,7 @@ sudo nixos-rebuild switch --flake .#nixos
 
 ```bash
 nix flake update
-sudo nixos-rebuild switch --flake .#nixos
+sudo nixos-rebuild switch --flake .#desktop
 
 ```
 
