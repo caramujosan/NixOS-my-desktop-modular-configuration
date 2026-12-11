@@ -3,29 +3,29 @@
 {
   options.myModules.user.tilix.enable = lib.mkEnableOption "Tilix terminal emulator";
 
-  # Ensures that the Tilix package is installed for the user
+  # Garante que o pacote Tilix está instalado para o usuário
   config = lib.mkIf config.myModules.user.tilix.enable {
   
     home.packages = [ pkgs.tilix ];
 
-    # Converts your JSON color data directly into the dconf format used by Home Manager
+    # Converte o seu JSON de cores diretamente para o formato dconf do Home Manager
     dconf.settings = {
       "com/gnumake/tilix/profiles/2b7c4080-0ddd-46c5-8f23-563fd3ba789d" = {
-        name = "Tilix_terminal_configuration-2";
-        visible-name = "Tilix_terminal_configuration-3";
-        background-color = "#1C1C1F";
+        name = "Custom-1";
+        visible-name = "Custom-1";
+        background-color = "#263238";
         badge-color = "#AC7EA8";
         bold-color = "#3584E4";
-        cursor-background-color = "#000000";
-        cursor-foreground-color = "#FFFFFF";
-        foreground-color = "#FAF9F9";
-        highlight-background-color = "#000000";
-        highlight-foreground-color = "#FFFFFF";
+        cursor-background-color = "#5E5C64";
+        cursor-foreground-color = "#57E389";
+        foreground-color = "#39F31B";
+        highlight-background-color = "#5E5C64";
+        highlight-foreground-color = "#F8E45C";
         palette = [
-          "#2E3436" "#E01B24" "#2EC27E" "#F5C110"
-          "#51A1FF" "#75507B" "#4FD1FD" "#D3D7CF"
-          "#555753" "#EA2828" "#4BE482" "#FCE94F"
-          "#51A1FF" "#AD7FA8" "#4FD1FD" "#EEEEEC"
+          "#252525" "#F66151" "#C3D82C" "#FFC135"
+          "#62A0EA" "#D81B60" "#1174EE" "#DEDDDA"
+          "#708284" "#ED333B" "#C3D82C" "#F8E45C"
+          "#42A5F5" "#D81B60" "#2BE1D6" "#F6F5F4"
         ];
         use-badge-color = false;
         use-bold-color = false;
@@ -34,7 +34,7 @@
         use-theme-colors = false;
       };
 
-      # Sets the profile above as the default profile for Tilix
+      # Define o perfil acima como o perfil padrão do Tilix
       "com/gnumake/tilix" = {
         default-profile = "2b7c4080-0ddd-46c5-8f23-563fd3ba789d";
       };

@@ -8,24 +8,29 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "uas" "usb_storage" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usb_storage" "sd_mod" "rtsx_usb_sdmmc" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/3fbe2025-ff0a-44e3-89b8-25a5973e0ab5";
+    { device = "/dev/disk/by-uuid/3fcb2d31-b7a5-449e-b521-e48135bb7146";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/EB37-D353";
+    { device = "/dev/disk/by-uuid/4A34-876F";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/41d5f274-04fb-499b-96a5-183c2ec568b3";
+    { device = "/dev/disk/by-uuid/5f11481b-83de-4330-8fe6-7451bcf92a4b";
+      fsType = "ext4";
+    };
+
+  fileSystems."/var" =
+    { device = "/dev/disk/by-uuid/dbef559b-644d-40d6-925d-43217d730706";
       fsType = "ext4";
     };
 

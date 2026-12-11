@@ -6,7 +6,7 @@
   config = lib.mkIf config.myModules.user.vscodium.enable {
     # 1. Changing programs.vscode to programs.vscodium
     programs.vscodium = {
-      enable = false;  
+      enable = true;  
       
       # 2. In the new structure, we use profiles.default to manage extensions and settings
       profiles.default = {
