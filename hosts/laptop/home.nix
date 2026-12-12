@@ -37,4 +37,5 @@
   myModules.user.git.enable = true;
   myModules.user.tilix.enable = true;
   myModules.user.vim.enable = true;
+  myModules.user.vscodium.enable = true;
 }
